@@ -1,6 +1,5 @@
 'use strict';
-/* Simulador: temperatura y calor */
-/* ====== SIMULADOR: Temperatura y calor (cubo en el aire) ====== */
+/* Simulador: temperatura y calor (cubo en el aire) */
 function temperaturaCalor(box){
   box.innerHTML='<div class="fc-wrap"><div class="fc-main">'+
     '<div class="fc-scene"><svg id="cbS" viewBox="0 0 800 330" role="img" aria-label="Un cubo sólido rodeado de aire; se ven las partículas del cubo vibrando y las del aire chocando con él"></svg></div>'+
@@ -109,5 +108,3 @@ function temperaturaCalor(box){
   reset(); raf=requestAnimationFrame(loop);
   return function stop(){ cancelAnimationFrame(raf); };
 }
-
-

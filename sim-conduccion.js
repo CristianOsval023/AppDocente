@@ -1,6 +1,5 @@
 'use strict';
-/* Simulador: conducción del calor */
-/* ====== SIMULADOR: Conducción del calor (dos objetos en contacto) ====== */
+/* Simulador: conducción del calor (dos objetos en contacto) */
 function flujoCalor(box){
   var NS='http://www.w3.org/2000/svg';
   function sv(tag,a,p){ var e=document.createElementNS(NS,tag); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
@@ -141,4 +140,3 @@ function flujoCalor(box){
   raf=requestAnimationFrame(loop);
   return function stop(){ cancelAnimationFrame(raf); };
 }
-

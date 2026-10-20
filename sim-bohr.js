@@ -1,6 +1,5 @@
 'use strict';
 /* Experimento de Bohr: espectros de emisión */
-/* ---------- BOHR: espectros de emisión ---------- */
 function bohrExperimento(box){
   var SRC={white:{n:'Luz blanca (lámpara)',l:null},H:{n:'Hidrógeno',l:null},He:{n:'Helio',l:[[447.1,.5],[471.3,.3],[492.2,.3],[501.6,.6],[587.6,1],[667.8,.5],[706.5,.4]]},Ne:{n:'Neón',l:[[585.2,.9],[588.2,.6],[594.5,.5],[603.0,.5],[607.4,.7],[614.3,.8],[626.6,.7],[640.2,1],[650.6,.8],[692.9,.5],[703.2,.7]]},Na:{n:'Sodio',l:[[498.3,.2],[568.8,.3],[589.0,1],[589.6,1],[615.4,.25]]},Hg:{n:'Mercurio',l:[[404.7,.6],[435.8,.9],[546.1,1],[577.0,.7],[579.1,.7]]}};
   box.innerHTML=expShell('boC','Tubo de gas excitado cuya luz pasa por un prisma y forma un espectro de líneas; diagrama de niveles de energía del hidrógeno',
@@ -9,6 +8,7 @@ function bohrExperimento(box){
    [['¿En qué consistió?','Se hace pasar corriente por un gas a baja presión: brilla. Esa luz se descompone con un prisma o una rejilla y se observa su espectro.'],
     ['¿Qué se observó?','La luz blanca da un espectro continuo (todos los colores). Cada gas da solo algunas líneas de colores, siempre las mismas: una «huella digital» del elemento. El hidrógeno tiene 4 líneas visibles.'],
     ['Conclusión → modelo de Bohr (1913)','Los electrones solo pueden tener ciertas energías (niveles). Al bajar de un nivel a otro emiten un fotón con la energía exacta de la diferencia: por eso solo hay líneas.']]);
+  addModeloImg(box,'bohr');
   var cv=box.querySelector('#boC'), cx=cv.getContext('2d'), msg=box.querySelector('.fc-status'), msgS=msg.appendChild(document.createElement('span')), selS=box.querySelector('#boS');
   var Iv=6; bindRg(box,'boI',function(v){ Iv=v; });
   var C=rfCanvas(cv), raf=0, last=performance.now(), tt=0, SX0=330, SW=440, SY=36, SH=52;
@@ -70,4 +70,3 @@ function bohrExperimento(box){
   raf=requestAnimationFrame(frame);
   return function(){ cancelAnimationFrame(raf); C.stop(); };
 }
-

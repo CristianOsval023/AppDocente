@@ -1,6 +1,5 @@
 'use strict';
 /* Simulador 3D: línea de tiempo de los modelos atómicos */
-/* ====== SIMULADOR 3D: Línea de tiempo de los modelos atómicos ====== */
 function lineaTiempoAtomica(box,opts){
   opts=opts||{};
   var MODELS=[
@@ -192,4 +191,3 @@ function lineaTiempoAtomica(box,opts){
   build(); buildOrb(); sel(0); syncPlay(); raf=requestAnimationFrame(frame);
   return function(){ cancelAnimationFrame(raf); if(ro) ro.disconnect(); else window.removeEventListener('resize',size); };
 }
-

@@ -1,9 +1,9 @@
 'use strict';
 /* Simulador: convección del calor */
-/* ====== SIMULADOR: Convección del calor ====== */
 function cvShell(sideHtml){
   return '<div class="fc-wrap"><div class="fc-main"><div class="fc-scene"><svg id="cvS" viewBox="0 20 800 400" role="img" aria-label="Recipiente con un fluido calentado desde abajo: el fluido caliente sube, el frío baja y se forma una corriente"></svg></div><p class="fc-status" aria-live="polite"></p><div class="fc-graph"><svg id="cvG" viewBox="0 0 800 200" role="img" aria-label="Gráfico de la temperatura del fluido arriba y abajo en el tiempo"></svg></div></div><aside class="fc-side">'+sideHtml+'</aside></div>';
 }
+
 function conveccionCalor(box){
   box.innerHTML=cvShell(    '<div class="fc-box"><h4>Calentador y hielo</h4>'+SL('cvPos','Posición del calentador',[['L','Izquierda'],['C','Centro'],['R','Derecha']],'L')+RG('cvT','Temperatura del calentador',20,100,5,80,' °C')+CK('cvIce','Hielo en la superficie',false)+'</div>'+
     '<div class="fc-box"><h4>Fluido</h4>'+SL('cvF','Tipo de fluido',[['agua','Agua'],['aceite','Aceite (más viscoso)']],'agua')+RG('cvV','Velocidad',.5,3,.5,1,'×')+CK('cvAr','Mostrar flechas de la corriente',false)+'</div>'+
@@ -91,4 +91,3 @@ function conveccionCalor(box){
   iceG.setAttribute('display','none'); layout(); reset(); raf=requestAnimationFrame(loop);
   return function stop(){ cancelAnimationFrame(raf); };
 }
-

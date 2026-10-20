@@ -1,6 +1,5 @@
 'use strict';
 /* Experimento de Dalton: conservación de la masa */
-/* ---------- DALTON: conservación de la masa y proporciones definidas ---------- */
 function daltonExperimento(box){
   box.innerHTML=expShell('dtC','Recipiente sellado con átomos de hidrógeno y oxígeno que se combinan en moléculas de agua mientras se mide la masa',
    '<div class="fc-box"><h4>Reactivos en el recipiente</h4>'+RG('dtH','Átomos de hidrógeno (H)',2,24,2,8,'')+RG('dtO','Átomos de oxígeno (O)',1,12,1,4,'')+'</div>'+
@@ -9,6 +8,7 @@ function daltonExperimento(box){
    [['¿En qué consistió?','Antoine Lavoisier y Joseph Proust pesaron las sustancias antes y después de reaccionar en recipientes cerrados y midieron en qué proporción se combinan los elementos.'],
     ['¿Qué se observó?','La masa total no cambia (se conserva). Y un mismo compuesto, como el agua, siempre tiene los mismos elementos en la misma proporción de masa (1 g de H por cada 8 g de O).'],
     ['Conclusión → modelo de Dalton (1803)','Los átomos son esferas indivisibles que no se crean ni se destruyen: solo se reordenan. Se combinan en proporciones fijas de números enteros.']]);
+  addModeloImg(box,'dalton');
   var cv=box.querySelector('#dtC'), cx=cv.getContext('2d'), msg=box.querySelector('.fc-status'), msgS=msg.appendChild(document.createElement('span'));
   var NH=8,NO=4; var C=rfCanvas(cv), FL={x:40,y:80,w:440,h:310}, atoms=[], groups=[], reacted=false, raf=0, last=performance.now(), nW=0;
   function build(){ atoms=[]; groups=[]; reacted=false; nW=0; var i; for(i=0;i<NO;i++) atoms.push(mk('O')); for(i=0;i<NH;i++) atoms.push(mk('H')); note(); }
@@ -47,4 +47,3 @@ function daltonExperimento(box){
   build(); raf=requestAnimationFrame(frame);
   return function(){ cancelAnimationFrame(raf); C.stop(); };
 }
-

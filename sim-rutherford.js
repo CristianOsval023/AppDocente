@@ -1,5 +1,11 @@
 'use strict';
 /* Experimento de Rutherford (lámina de oro y un solo átomo) */
+var RF_MAT={'79':['Oro (Z = 79)','#f1c40f','oro'],'47':['Plata (Z = 47)','#ced4da','plata'],'13':['Aluminio (Z = 13)','#adb5bd','aluminio']};
+
+function rfMats(){ return Object.keys(RF_MAT).map(function(k){ return [k,RF_MAT[k][0]]; }); }
+
+function rfGauss(){ var u=1-Math.random(), v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v); }
+
 function rutherfordExperimento(box){
   var BINS=[['< 5°',0,5],['5° – 15°',5,15],['15° – 45°',15,45],['45° – 90°',45,90],['> 90°',90,181]];
   box.innerHTML=
@@ -10,6 +16,7 @@ function rutherfordExperimento(box){
     '<div class="fc-box"><h4>Partículas α</h4>'+RG('rfE','Energía',3,9,.5,7.5,' MeV')+RG('rfR','Disparos por segundo',2,60,2,14,'')+CK('rfTr','Mostrar trayectorias',true)+'</div>'+
     '<div class="fc-btns"><button class="btn2 fc-go" id="rfGo">⏸ Pausar</button><button class="btn2" id="rfBu">Ráfaga ×100</button><button class="btn2" id="rfRs">Reiniciar conteo</button></div>'+
    '</aside></div>';
+  addModeloImg(box,'rutherford');
   var cv=box.querySelector('#rfC'), cx=cv.getContext('2d'), msg=box.querySelector('.fc-status'), msgS=msg.appendChild(document.createElement('span')), gsv=box.querySelector('#rfG');
   var sel=box.querySelector('#rfM'), mat=box.querySelector('#rfMat'), ckTr=box.querySelector('#rfTr'), bGo=box.querySelector('#rfGo'), bBu=box.querySelector('#rfBu'), bRs=box.querySelector('#rfRs');
   var L=12,E=7.5,R=14; bindRg(box,'rfL',function(v){ L=v; }); bindRg(box,'rfE',function(v){ E=v; }); bindRg(box,'rfR',function(v){ R=v; });
@@ -115,4 +122,3 @@ function rutherfordAtomo(box){
   build(); raf=requestAnimationFrame(frame);
   return function(){ cancelAnimationFrame(raf); C.stop(); };
 }
-

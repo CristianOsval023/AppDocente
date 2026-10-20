@@ -1,6 +1,5 @@
 'use strict';
-/* Motor de presentaciones de clase (cubo animado, unir conceptos, cronómetro, fecha) */
-/* ====== CLASE 1 OA 10 (6° básico): presentación con simuladores y actividad ====== */
+/* Motor de presentaciones de clase (diapositivas, cubo animado, unir conceptos, cronómetro, fecha, video) */
 function cuboAnim(s,MODE){var dead=false;
 var NS='http://www.w3.org/2000/svg',i,j;
 function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e}
@@ -107,14 +106,11 @@ function unirConceptos(box,PAIRSX){
   build();
 }
 
-
-
-
-function cronometro(slide,min){
+function cronometro(slide){
   var w=document.createElement('div'); w.className='sw';
   w.innerHTML='<div class="swc"><svg viewBox="0 0 24 24" width="64" height="64" aria-label="Lápiz" role="img" fill="none" stroke="#13233a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19 4 20z"/><path d="M14.6 6.2l3.2 3.2"/><path d="M4 20l1-4.2 3.2 3.2L4 20z"/></svg></div><div class="swr"><input class="swt" type="text" value="05:00" inputmode="numeric" aria-label="Tiempo del temporizador (escribe minutos o mm:ss)" maxlength="6"><button class="swb" aria-label="Iniciar o pausar el temporizador">▶</button></div>';
   slide.appendChild(w);
-  var inp=w.querySelector('.swt'), go=w.querySelector('.swb'), setMs=(min||5)*60000, left=setMs, run=false, last=0, iv=null, ac=null;
+  var inp=w.querySelector('.swt'), go=w.querySelector('.swb'), setMs=300000, left=setMs, run=false, last=0, iv=null, ac=null;
   function fmt(ms){ var s=Math.ceil(ms/1000), m=Math.floor(s/60); return (m<10?'0':'')+m+':'+((s%60)<10?'0':'')+(s%60); }
   function parse(v){ v=String(v).trim().replace(',','.'); if(!v) return null; var m=v.match(/^(\d{1,3}):([0-5]?\d)$/); if(m) return (+m[1]*60+ +m[2])*1000; if(/^\d+(\.\d+)?$/.test(v)) return Math.round(parseFloat(v)*60000); return null; }
   function beep(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); [0,.35,.7].forEach(function(t){ var o=ac.createOscillator(),g=ac.createGain(); o.frequency.value=880; g.gain.value=.2; o.connect(g); g.connect(ac.destination); o.start(ac.currentTime+t); o.stop(ac.currentTime+t+.22); }); }catch(e){} }
@@ -130,47 +126,82 @@ function cronometro(slide,min){
   return function(){ clearInterval(iv); };
 }
 
-
 var FECHA_PZ=null;
+
 function montarFecha(el){
   var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   if(!FECHA_PZ){ try{ FECHA_PZ=JSON.parse(localStorage.getItem('sc_fecha')||'null'); }catch(e){} }
   if(!FECHA_PZ){ var t=new Date(); FECHA_PZ={d:t.getDate(),m:t.getMonth(),y:t.getFullYear()}; }
   var st='font:700 38px Nunito Sans,Arial,sans-serif;color:#13233a;background:#fff;border:3px solid #cbd5e1;border-radius:12px;padding:4px 10px;text-align:center';
-  el.style.cssText+=';display:flex;align-items:center;gap:12px;font-size:38px;font-weight:700;color:#475569';
+  el.style.cssText+=';display:flex;align-items:center;gap:12px;font-size:38px;font-weight:700;color:#1b2733';
   el.innerHTML='<span>Fecha:</span><input type="number" min="1" max="31" class="fd" style="'+st+';width:92px"><span>de</span><select class="fm" style="'+st+'">'+MES.map(function(n,i){return '<option value="'+i+'">'+n+'</option>';}).join('')+'</select><span>de</span><input type="number" min="2000" max="2100" class="fy" style="'+st+';width:132px">';
   var fd=el.querySelector('.fd'), fm=el.querySelector('.fm'), fy=el.querySelector('.fy');
   fd.value=FECHA_PZ.d; fm.value=FECHA_PZ.m; fy.value=FECHA_PZ.y;
   function sv(){ var d=parseInt(fd.value,10), y=parseInt(fy.value,10); if(d>=1&&d<=31) FECHA_PZ.d=d; if(y>=1900&&y<=2200) FECHA_PZ.y=y; FECHA_PZ.m=parseInt(fm.value,10); try{ localStorage.setItem('sc_fecha',JSON.stringify(FECHA_PZ)); }catch(e){} }
   fd.oninput=fm.onchange=fy.oninput=sv;
 }
-function presentacion(box,SLIDES,CFG){
+
+function montarVideo(el){
+  var key='sc_vid_'+el.getAttribute('data-key'), def=el.getAttribute('data-id'), q=el.getAttribute('data-q')||'';
+  function getId(){ try{ return localStorage.getItem(key)||def; }catch(e){ return def; } }
+  function parse(u){ var m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:null); }
+  var bs="font:800 30px 'Nunito Sans',Arial,sans-serif;border-radius:14px;padding:10px 22px;cursor:pointer;border:3px solid #13233a;background:#fff;color:#13233a";
+  el.innerHTML='<div class="vf" style="position:relative;flex:1;min-height:0;background:#13233a;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgba(19,35,58,.18)"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:700;text-align:center;padding:40px">Cargando video… (necesita internet)</div></div><div style="display:flex;gap:16px;margin-top:14px;flex-wrap:wrap"><button data-v="yt" style="'+bs+'">Abrir en YouTube</button><button data-v="ch" style="'+bs+'">Cambiar video</button><button data-v="rs" style="'+bs+'">Video original</button></div>';
+  el.style.display='flex'; el.style.flexDirection='column';
+  var vf=el.querySelector('.vf');
+  function load(){ var old=vf.querySelector('iframe'); if(old) old.remove(); var id=getId(); if(!id) return; var ifr=document.createElement('iframe'); ifr.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1'; ifr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen'); ifr.setAttribute('allowfullscreen',''); ifr.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0'; vf.appendChild(ifr); }
+  el.querySelector('[data-v=yt]').onclick=function(){ var id=getId(); window.open(id?'https://www.youtube.com/watch?v='+id:'https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank'); };
+  el.querySelector('[data-v=ch]').onclick=function(){ var u=prompt('Pega el enlace de YouTube del video que quieres mostrar:'); if(u==null) return; var id=parse(u.trim()); if(!id){ alert('No reconocí el enlace. Copia la dirección completa del video de YouTube.'); return; } try{ localStorage.setItem(key,id); }catch(e){} load(); };
+  el.querySelector('[data-v=rs]').onclick=function(){ try{ localStorage.removeItem(key); }catch(e){} load(); };
+  load();
+}
+
+function presentacionBase(box,SLIDES,CFG){
   var N=SLIDES.length, idx=0, mounts=[], notesOn=false, hold=null;
-  box.innerHTML='<div class="pz-stage"><div class="pz-wrap"><div class="pz-slide"></div></div></div><div class="pz-simbox" hidden></div><div class="pz-notes" hidden></div><div class="pz-bar"><button class="btn2" data-a="prev">‹ Anterior</button><span class="pz-count" aria-live="polite"></span><button class="btn2" data-a="next">Siguiente ›</button><span class="pz-sp"></span><button class="btn2" data-a="notes">Notas del docente</button><button class="btn2" data-a="fs">Pantalla completa</button><span class="pz-clock" title="Hora actual"></span></div>';
+  box.innerHTML='<div class="pz-stage"><div class="pz-wrap"><div class="pz-slide"></div></div></div><div class="pz-simbox" hidden></div><div class="pz-notes" hidden></div><div class="pz-bar"><button class="btn2" data-a="prev">‹ Anterior</button><span class="pz-count" aria-live="polite"></span><button class="btn2" data-a="next">Siguiente ›</button><span class="pz-sp"></span><span class="pz-clock" title="Hora actual"></span><button class="btn2" data-a="fs">Pantalla completa</button></div>';
   var simBox=box.querySelector('.pz-simbox'), stage=box.querySelector('.pz-stage'), wrap=box.querySelector('.pz-wrap'), slide=box.querySelector('.pz-slide'), notes=box.querySelector('.pz-notes'), count=box.querySelector('.pz-count');
   function fit(){ var w=stage.clientWidth, h=stage.clientHeight, k=Math.min(w/1920,h/1080); wrap.style.width=(1920*k)+'px'; wrap.style.height=(1080*k)+'px'; slide.style.transform='scale('+k+')'; }
   function unmount(){ mounts.forEach(function(f){ try{ f(); }catch(e){} }); mounts=[]; }
   function show(n){
     unmount(); idx=Math.max(0,Math.min(N-1,n)); var s=SLIDES[idx]; stage.hidden=!!s.sim; simBox.hidden=!s.sim; simBox.innerHTML='';
-    if(s.sim){ mounts.push(CFG.sim(simBox,s)); count.textContent=(idx+1)+' / '+N; notes.textContent=s.notes||''; box.querySelector('[data-a=prev]').disabled=idx===0; box.querySelector('[data-a=next]').disabled=idx===N-1; return; }
+    if(s.sim){ var host=simBox; if(s.q){ simBox.innerHTML='<div class="pz-q">'+s.q+'</div><div class="pz-simin"></div>'; host=simBox.querySelector('.pz-simin'); } mounts.push((typeof s.sim==='string'?CFG.sims[s.sim]:CFG.sim)(host)); count.textContent=(idx+1)+' / '+N; notes.textContent=s.notes||''; box.querySelector('[data-a=prev]').disabled=idx===0; box.querySelector('[data-a=next]').disabled=idx===N-1; return; }
     slide.setAttribute('style',s.style+';position:relative;width:1920px;height:1080px;transform-origin:0 0;box-sizing:border-box;overflow:hidden'); slide.innerHTML=s.html;
     slide.querySelectorAll('.cubo').forEach(function(d){ var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 800 440'); svg.setAttribute('style','width:100%;height:100%;display:block'); d.appendChild(svg); mounts.push(cuboAnim(svg,d.getAttribute('data-mode'))); });
     slide.querySelectorAll('.atomo').forEach(function(d){ mounts.push(lineaTiempoAtomica(d,{compact:true,only:[d.getAttribute('data-model')],el:d.getAttribute('data-el')||'Li',neutrons:true})); });
     slide.querySelectorAll('.fecha').forEach(montarFecha);
+    slide.querySelectorAll('.vid').forEach(montarVideo);
     slide.querySelectorAll('.hist').forEach(function(d){ mounts.push(historiaAtomismo(d)); });
+    slide.querySelectorAll('[data-anim]').forEach(function(d){ var fa=(typeof ANIMS!=='undefined'?ANIMS:{})[d.getAttribute('data-anim')]; if(fa) mounts.push(fa(d)); });
     var u=slide.querySelector('.unir'); if(u) unirConceptos(u,CFG.pairs);
-    if(s.timer) mounts.push(cronometro(slide,typeof s.timer==='number'?s.timer:5));
+    if(s.timer) mounts.push(cronometro(slide));
     count.textContent=(idx+1)+' / '+N; notes.textContent=s.notes||'Sin notas para esta diapositiva.'; fit();
     box.querySelector('[data-a=prev]').disabled=idx===0; box.querySelector('[data-a=next]').disabled=idx===N-1;
   }
   function onKey(e){ var tg=e.target&&e.target.tagName; if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA') return; if(e.key==='ArrowRight'||e.key==='PageDown'){ show(idx+1); } else if(e.key==='ArrowLeft'||e.key==='PageUp'){ show(idx-1); } }
   box.querySelector('[data-a=prev]').onclick=function(){ show(idx-1); }; box.querySelector('[data-a=next]').onclick=function(){ show(idx+1); };
-  box.querySelector('[data-a=notes]').onclick=function(){ notesOn=!notesOn; notes.hidden=!notesOn; fit(); };
   box.classList.add('pz-root'); box.querySelector('[data-a=fs]').onclick=function(){ try{ if(document.fullscreenElement) document.exitFullscreen(); else if(box.requestFullscreen) box.requestFullscreen(); }catch(e){} };
   document.addEventListener('keydown',onKey); window.addEventListener('resize',fit); document.addEventListener('fullscreenchange',fit);
   if(typeof ResizeObserver!=='undefined'){ hold=new ResizeObserver(fit); hold.observe(stage); }
-  var clk=box.querySelector('.pz-clock'); function tick(){ clk.textContent=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}); } tick(); var clkT=setInterval(tick,10000);
+  var clk=box.querySelector('.pz-clock'); function tick(){ clk.textContent=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',second:'2-digit'}); } tick(); var clkT=setInterval(tick,1000);
   show(0);
   return function stop(){ clearInterval(clkT); unmount(); document.removeEventListener('keydown',onKey); window.removeEventListener('resize',fit); document.removeEventListener('fullscreenchange',fit); if(hold) hold.disconnect(); };
 }
 
+/* Antes de mostrar la clase se descargan, si hacen falta, la línea de tiempo atómica, la historia del atomismo
+   y las animaciones que usen sus diapositivas (ver ARCHIVO_DE_ANIM en cargador.js). */
+function archivosDePresentacion(SLIDES){
+  var f=[], h=SLIDES.map(function(s){ return s.html||''; }).join('\n');
+  if(/class=["'][^"']*\batomo\b/.test(h)) f.push('sim-linea-atomica.js');
+  if(/class=["'][^"']*\bhist\b/.test(h)) f.push('historia-atomismo.js');
+  h.replace(/data-anim=["']([^"']+)["']/g,function(m,k){ f.push(ARCHIVO_DE_ANIM[k]||'anim-barreras.js'); return m; });
+  return f;
+}
+function presentacion(box,SLIDES,CFG){
+  var stop=null, muerto=false;
+  cargarArchivos(archivosDePresentacion(SLIDES)).then(function(){
+    if(!muerto) stop=presentacionBase(box,SLIDES,CFG);
+  }).catch(function(){
+    if(!muerto) box.innerHTML='<div class="panel">No se pudo cargar esta clase. Revisa la conexión e inténtalo de nuevo.</div>';
+  });
+  return function(){ muerto=true; if(stop){ try{ stop(); }catch(e){} } };
+}

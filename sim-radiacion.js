@@ -1,6 +1,5 @@
 'use strict';
 /* Simulador: radiación del calor */
-/* ====== SIMULADOR: Radiación del calor ====== */
 function radiacionCalor(box){
   var SURF=[['negro','Negra mate'],['blanco','Blanca'],['plata','Plateada brillante']];
   box.innerHTML=simShell('rdS','0 0 800 470','Una lámpara emite radiación hacia dos latas de distinta superficie; se compara cómo sube la temperatura de cada una',
@@ -87,4 +86,3 @@ function radiacionCalor(box){
   place(); reset(); raf=requestAnimationFrame(loop);
   return function stop(){ cancelAnimationFrame(raf); };
 }
-

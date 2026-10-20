@@ -1,6 +1,5 @@
 'use strict';
 /* Experimento de Thomson: rayos catódicos */
-/* ---------- THOMSON: tubo de rayos catódicos y relación carga/masa ---------- */
 function thomsonExperimento(box){
   box.innerHTML=expShell('thC','Tubo de rayos catódicos con placas eléctricas y campo magnético que desvían un haz de electrones hacia una pantalla fluorescente',
    '<div class="fc-box"><h4>Tubo</h4>'+RG('thV','Tensión de aceleración',1000,4000,100,2000,' V')+SL('thCat','Material del cátodo',[['#c0763c','Cobre'],['#868e96','Hierro'],['#ced4da','Aluminio'],['#e9ecef','Platino']],'#c0763c')+'</div>'+
@@ -9,6 +8,7 @@ function thomsonExperimento(box){
    [['¿En qué consistió?','J. J. Thomson (1897) hizo pasar un haz de «rayos catódicos» por un tubo con vacío y lo desvió con un campo eléctrico y uno magnético, midiendo cuánto se curvaba.'],
     ['¿Qué se observó?','El haz se desvía hacia la placa positiva: tiene carga negativa. Ajustando E y B hasta que el haz va recto se calcula su carga/masa. El valor es el mismo con cualquier cátodo.'],
     ['Conclusión → modelo de Thomson (1904)','Existen partículas negativas mucho más livianas que un átomo (los electrones) en toda la materia: el átomo no es indivisible, tiene partes.']]);
+  addModeloImg(box,'thomson');
   var cv=box.querySelector('#thC'), cx=cv.getContext('2d'), msg=box.querySelector('.fc-status'), msgS=msg.appendChild(document.createElement('span'));
   var V=2000,Ep=200,Bm=0;
   var selC=box.querySelector('#thCat'), selP=box.querySelector('#thP'), selD=box.querySelector('#thD'); selP.onchange=calc; selD.onchange=calc;
@@ -58,4 +58,3 @@ function thomsonExperimento(box){
   calc(); raf=requestAnimationFrame(frame);
   return function(){ cancelAnimationFrame(raf); C.stop(); };
 }
-

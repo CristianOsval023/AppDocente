@@ -1,6 +1,5 @@
 'use strict';
 /* Experimento mecano-cuántico: doble rendija */
-/* ---------- MECANO-CUÁNTICO: doble rendija con electrones ---------- */
 function dobleRendija(box){
   box.innerHTML=expShell('dqC','Electrones disparados contra una barrera con dos rendijas; se acumulan en una pantalla formando un patrón de interferencia',
    '<div class="fc-box"><h4>Rendijas</h4>'+SL('dqO','Rendijas abiertas',[['both','Ambas (A y B)'],['A','Solo A (superior)'],['B','Solo B (inferior)']],'both')+RG('dqD','Separación entre rendijas',30,90,5,60,' u')+CK('dqDet','Detector: observar por cuál pasa',false)+'</div>'+
@@ -9,6 +8,7 @@ function dobleRendija(box){
    [['¿En qué consistió?','Se disparan electrones, uno a la vez, contra una barrera con dos rendijas (Jönsson 1961; Tonomura 1989), siguiendo la idea de onda de materia de De Broglie y la difracción de electrones de Davisson y Germer (1927).'],
     ['¿Qué se observó?','Cada electrón llega como un punto, pero al acumularse forman franjas de interferencia, como una onda. Si un detector «mira» por cuál rendija pasa, las franjas desaparecen.'],
     ['Conclusión → modelo mecano-cuántico (1926)','El electrón no sigue una trayectoria definida: se describe con una onda de probabilidad. Por eso hoy se habla de orbitales (zonas de probabilidad) y no de órbitas.']]);
+  addModeloImg(box,'cuantico');
   var cv=box.querySelector('#dqC'), cx=cv.getContext('2d'), msg=box.querySelector('.fc-status'), msgS=msg.appendChild(document.createElement('span'));
   var sel=box.querySelector('#dqO'), ckD=box.querySelector('#dqDet'), ckP=box.querySelector('#dqP'), bGo=box.querySelector('#dqGo');
   var Dd=60,Vv=150,Rr=12; 
@@ -56,4 +56,3 @@ function dobleRendija(box){
   clearAll(); raf=requestAnimationFrame(frame);
   return function(){ cancelAnimationFrame(raf); C.stop(); };
 }
-

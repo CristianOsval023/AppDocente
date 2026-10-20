@@ -1,6 +1,5 @@
 'use strict';
 /* Simulador 2D: barrera primaria (piel, mucosas y microbiota) */
-/* ====== SIMULADOR 2D: Barrera primaria (piel, mucosas y microbiota) ====== */
 function barreraPrimaria(box){
   var NS='http://www.w3.org/2000/svg';
   function sv(tag,attrs,parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
