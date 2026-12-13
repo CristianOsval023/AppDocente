@@ -650,7 +650,7 @@ function buildP(){
   h+='<span class="psep"></span><button class="pchip pu" data-u="0" aria-pressed="'+(P_SEL===0)+'">Todas las unidades</button>';
   D.units.forEach(function(u){ h+='<button class="pchip pu" data-u="'+u.n+'" aria-pressed="'+(P_SEL===u.n)+'">Unidad '+u.n+'</button>'; });
   h+='<span class="psep"></span>';
-  h+='<span class="psep"></span><button class="pchip" id="pdl1">⬇ Descargar organización '+P_LV+'° (.md)</button><button class="pchip" id="pdl4">⬇ Todos los niveles</button>';
+  h+='<span class="psep"></span><button class="pchip" id="pdl1">⬇ Descargar organización '+P_LV+'° (.md)</button><button class="pchip" id="pdl4">⬇ Todos los niveles</button><button class="pchip" id="pshare">🔗 Copiar link con mi organización</button>';
   if(D.NUC) h+='<button class="pchip" id="pnucbtn" aria-pressed="'+PNUC+'">★ Solo indicadores nucleares</button>';
   h+='</div>';
   var minw=P_SEL?"16em":"12.5em";
@@ -707,6 +707,7 @@ function buildP(){
   el.classList.toggle("onlynuc",!!D.NUC&&PNUC);
   var fb=document.getElementById("pfillbtn"); if(fb) fb.onclick=function(){ if(!confirm("Se reemplazarán tus OAH elegidas en "+D.lbl+" por las que el programa marca en cada OA. ¿Continuar?")) return; pSelFill(); buildP(); };
   var xb=document.getElementById("pclrbtn"); if(xb) xb.onclick=function(){ if(!confirm("¿Vaciar las OAH elegidas en "+D.lbl+"?")) return; PSEL[P_LV]={}; pSelSave(); buildP(); };
+  var sh=document.getElementById("pshare"); if(sh) sh.onclick=function(){ var u=pShareURL(); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){ alert("Link copiado. Envíalo por WhatsApp y ábrelo en el otro dispositivo."); },function(){ prompt("Copia este link:",u); }); } else prompt("Copia este link:",u); };
   var d1=document.getElementById("pdl1"); if(d1) d1.onclick=function(){ pDownload([P_LV],"Organizacion_"+P_LV+"_Basico_2027.md"); };
   var d4=document.getElementById("pdl4"); if(d4) d4.onclick=function(){ pDownload(["5","6","7","8"],"Organizacion_5_a_8_Basico_2027.md"); };
   pBindDrop(el); pAlerts();
@@ -728,6 +729,10 @@ function pActLbl(a){ return (/[y,]/.test(a.k)?'Actividades ':'Actividad ')+a.k+(
 
 var PSEL={}; try{ PSEL=JSON.parse(localStorage.getItem("appdocente_oah_sel_v1")||"{}")||{}; }catch(e){ PSEL={}; }
 function pSelSave(){ try{ localStorage.setItem("appdocente_oah_sel_v1",JSON.stringify(PSEL)); }catch(e){} }
+function pShareURL(){ var j=JSON.stringify(PSEL); return location.href.split("#")[0]+"#org="+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+(function(){ try{ var m=/^#org=(.+)$/.exec(location.hash); if(!m) return; var b=m[1].replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4) b+="=";
+  var o=JSON.parse(decodeURIComponent(escape(atob(b)))); if(o&&typeof o==="object"){ if(confirm("Este link trae una organización de OAH. ¿Cargarla en este dispositivo? Reemplazará lo que tengas aquí.")){ PSEL=o; pSelSave(); } }
+  history.replaceState(null,"",location.href.split("#")[0]); }catch(e){} })();
 function pSelGet(n){ return ((PSEL[P_LV]||{})[n]||[]).slice().sort(); }
 function pSelHas(n,l){ return pSelGet(n).indexOf(l)>=0; }
 function pSelSet(n,arr){ PSEL[P_LV]=PSEL[P_LV]||{}; PSEL[P_LV][n]=arr.slice().sort(); pSelSave(); }
