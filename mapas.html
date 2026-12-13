@@ -206,6 +206,7 @@ svg.ov .lk.in.on{stroke:var(--t2);stroke-width:2.4}
 .gc0 .b{flex:none;width:1.5em;height:1.5em;border-radius:6px;background:var(--t);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
 :root[data-theme="dark"] .gc0 .b{color:#0d1a17}
 .gc0 em{display:block;font-style:normal;font-size:.8em;font-weight:800;color:var(--t2);text-transform:uppercase}
+.gb{margin:3px 0 0 1.1em;padding:0;font-size:.9em;color:var(--ink2)}
 .gn{display:block;font-style:normal;margin-top:4px;padding:2px 6px;border-left:3px solid #e0a100;background:#fff3cd;color:#5c3b00;border-radius:0 5px 5px 0;font-size:.88em}
 @media(max-width:900px){.gcurve,.gleg{grid-template-columns:1fr 1fr}.gtab{font-size:.9em}}
 .pdim{opacity:.28}
@@ -1021,7 +1022,28 @@ var GD={
  l:["Comunica siguiendo una estructura dada (guion o informe tipo).","Explica con estructura propia usando tablas, gráficos o modelos.","Adapta la comunicación a su público y responde preguntas con argumentos."],
  m:["Participa en la discusión con preguntas guía, expresando su idea y una razón.","Argumenta y contrasta ideas del grupo usando evidencia.","Conduce la discusión, argumenta con evidencia y considera posiciones contrarias."]
 }};
-GD["8"]=GD["7"];
+GD["8"]={
+ a:["Observa un fenómeno con una guía que indica qué aspectos mirar y registra descripciones cualitativas y cuantitativas.","Decide qué observar y describe con vocabulario científico, separando la observación de la inferencia.","Observa y describe sistemáticamente un fenómeno nuevo, sin pauta, y selecciona lo relevante."],
+ b:["De un listado de preguntas, selecciona las investigables y justifica con criterios entregados (se puede medir, se pueden controlar variables).","Formula preguntas o problemas desde un fenómeno y elige el investigable, justificando por qué se puede resolver con una investigación.","Define el problema y formula una pregunta investigable ante una situación nueva, sin pauta."],
+ c:["Completa “Si… entonces… porque…” usando conceptos científicos dados.","Formula predicciones apoyadas en conocimiento científico propio y nombra el concepto que usa.","Predice y fundamenta ante una situación nueva, y señala qué resultado contradiría su predicción."],
+ d:["Completa un diseño con estructura dada: identifica la variable que manipula y los instrumentos, y completa un procedimiento replicable.","Diseña la investigación: selecciona instrumentos según las variables, manipula una variable y redacta un procedimiento replicable; el docente revisa antes de ejecutar.","Planifica la investigación completa a partir de una pregunta y de fuentes, ante una situación nueva, sin pauta."],
+ e:["Con fuentes entregadas, identifica las ideas centrales usando una pauta de lectura.","Selecciona fuentes con criterios y organiza el plan documental, identificando las ideas centrales de cada una.","Planifica y lleva a cabo una investigación documental sobre un tema nuevo, contrastando fuentes, sin pauta."],
+ f:["Ejecuta el plan entregado, mide y registra en una tabla dada, usando TIC con instrucciones.","Ejecuta su plan, diseña el registro y usa TIC; el docente apoya puntualmente.","Ejecuta el plan ante una situación nueva, ajusta el procedimiento ante imprevistos y mantiene un registro preciso, sin ayuda."],
+ g:["Cumple el rol asignado en el grupo y las normas de seguridad entregadas.","Acuerda y distribuye responsabilidades, se comunica de forma efectiva y aplica las normas de seguridad; el docente supervisa.","Organiza el trabajo del grupo y anticipa riesgos y medidas. La supervisión del docente se mantiene en el trabajo práctico."],
+ h:["Organiza datos en una tabla o gráfico con formato dado, usando TIC.","Elige el tipo de tabla, gráfico o modelo según los datos y lo construye con TIC.","Selecciona, construye y justifica la representación más adecuada para datos nuevos."],
+ i:["Usa un modelo dado para explicar un evento frecuente y regular.","Selecciona o ajusta un modelo en forma colaborativa y lo usa para apoyar una explicación.","Crea y ajusta un modelo propio ante una situación nueva y señala sus límites."],
+ j:["Con una pauta, determina relaciones o tendencias en sus datos y completa una conclusión.","Determina relaciones, tendencias y patrones y usa operaciones matemáticas pertinentes (proporciones, porcentaje, promedio) para plantear inferencias y conclusiones.","Plantea conclusiones ante datos nuevos, elige las operaciones matemáticas adecuadas y distingue qué evidencia sustenta cada conclusión."],
+ k:["Responde preguntas guía sobre la validez de los resultados, la replicabilidad y el desempeño del grupo.","Evalúa la validez y confiabilidad, la replicabilidad y su desempeño, y propone mejoras al diseño.","Evalúa críticamente la investigación (incluidas posibles aplicaciones tecnológicas) y propone un diseño mejorado, sin pauta."],
+ l:["Comunica siguiendo una estructura dada (informe tipo o guion).","Explica de forma oral y escrita con estructura propia, usando tablas, gráficos, modelos y TIC.","Adapta su comunicación a distintos públicos y responde preguntas con argumentos."],
+ m:["Participa en la discusión con preguntas guía, expresando ideas y razones.","Argumenta y contrasta ideas, aplicaciones y conclusiones usando evidencia, oral y por escrito.","Conduce la discusión, fundamenta con evidencia y considera posiciones contrarias."]
+};
+var GB={
+ "5":{c:["en base a una pregunta formulada por ellos u otros","considerando el cambio de una sola variable","trabajando de forma individual o colaborativa","obteniendo información sobre el tema en estudio a partir de diversas fuentes y aplicando estrategias para organizar y comunicar la información"]},
+ "6":{b:["en base a una pregunta formulada por ellos u otros","identificando variables que se mantienen, que se cambian y que dan resultados en una investigación experimental","trabajando de forma individual o colaborativa","obteniendo información sobre el tema en estudio a partir de diversas fuentes y aplicando estrategias para organizar y comunicar la información"]},
+ "7":{d:["La selección de instrumentos y materiales a usar de acuerdo a las variables presentes en el estudio","La manipulación de una variable","La explicación clara de procedimientos posibles de replicar"],j:["Determinando relaciones, tendencias y patrones de la variable en estudio","Usando expresiones y operaciones matemáticas cuando sea pertinente (proporciones, porcentaje, escalas, unidades, notación científica, frecuencias y medidas de tendencia central)"],k:["La validez y confiabilidad de los resultados","La replicabilidad de los procedimientos","Las posibles aplicaciones tecnológicas","El desempeño personal y grupal"]}
+};
+GB["8"]=GB["7"];
+
 var GNOTE={
  "5":{c:"El programa dice “investigaciones guiadas”: por eso el techo en 5° es el grado 3.",e:"La supervisión del docente se mantiene siempre en 5°."},
  "6":{b:"El programa dice “de manera independiente”, pero la curva acordada para 6° llega al grado 3: el docente revisa antes de ejecutar.",d:"La supervisión del docente se mantiene en el trabajo práctico."},
@@ -1050,10 +1072,10 @@ function buildG(){
   h+='</div>';
   h+='<p class="gcrit"><b>Cuándo se considera logrado un grado:</b> cuando el estudiante cumple el criterio en al menos dos situaciones distintas, no solo una vez. En cada grado se describe lo que el estudiante produce y lo que aporta el docente.</p>';
   h+='<div class="gtab" style="--n:'+gr.length+'"><div class="gh gh0">Habilidad de investigación (OAH)</div>'+gr.map(function(g){ return '<div class="gh">Grado '+g+' · '+AUT[g]+'</div>'; }).join("");
-  var ctx4=G_LV==="7"?" Se exige en una situación similar a las ya trabajadas.":(G_LV==="8"?" Se exige ante una situación nueva.":"");
+  var ctx4=G_LV==="7"?" Se exige en una situación similar a las ya trabajadas.":"";
   Object.keys(d.OAH).forEach(function(l){
     var o=d.OAH[l], ds=GD[G_LV][l], note=(GNOTE[G_LV]||{})[l];
-    h+='<div class="gc gc0"><span class="b">'+l+'</span><div><em>'+o.g+'</em>'+o.t+(note?'<i class="gn">'+note+'</i>':'')+'</div></div>';
+    h+='<div class="gc gc0"><span class="b">'+l+'</span><div><em>'+o.g+'</em>'+o.t+(((GB[G_LV]||{})[l])?'<ul class="gb">'+GB[G_LV][l].map(function(x){ return '<li>'+x+'</li>'; }).join("")+'</ul>':'')+(note?'<i class="gn">'+note+'</i>':'')+'</div></div>';
     gr.forEach(function(g,i){
       var txt=ds[i]; if(g===4&&ctx4) txt+=ctx4;
       h+='<div class="gc">'+txt+'</div>'; });
