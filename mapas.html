@@ -650,6 +650,7 @@ function buildP(){
   h+='<span class="psep"></span><button class="pchip pu" data-u="0" aria-pressed="'+(P_SEL===0)+'">Todas las unidades</button>';
   D.units.forEach(function(u){ h+='<button class="pchip pu" data-u="'+u.n+'" aria-pressed="'+(P_SEL===u.n)+'">Unidad '+u.n+'</button>'; });
   h+='<span class="psep"></span>';
+  h+='<span class="psep"></span><button class="pchip" id="pdl1">⬇ Descargar organización '+P_LV+'° (.md)</button><button class="pchip" id="pdl4">⬇ Todos los niveles</button>';
   if(D.NUC) h+='<button class="pchip" id="pnucbtn" aria-pressed="'+PNUC+'">★ Solo indicadores nucleares</button>';
   h+='</div>';
   var minw=P_SEL?"16em":"12.5em";
@@ -706,6 +707,8 @@ function buildP(){
   el.classList.toggle("onlynuc",!!D.NUC&&PNUC);
   var fb=document.getElementById("pfillbtn"); if(fb) fb.onclick=function(){ if(!confirm("Se reemplazarán tus OAH elegidas en "+D.lbl+" por las que el programa marca en cada OA. ¿Continuar?")) return; pSelFill(); buildP(); };
   var xb=document.getElementById("pclrbtn"); if(xb) xb.onclick=function(){ if(!confirm("¿Vaciar las OAH elegidas en "+D.lbl+"?")) return; PSEL[P_LV]={}; pSelSave(); buildP(); };
+  var d1=document.getElementById("pdl1"); if(d1) d1.onclick=function(){ pDownload([P_LV],"Organizacion_"+P_LV+"_Basico_2027.md"); };
+  var d4=document.getElementById("pdl4"); if(d4) d4.onclick=function(){ pDownload(["5","6","7","8"],"Organizacion_5_a_8_Basico_2027.md"); };
   pBindDrop(el); pAlerts();
   var pb=document.getElementById("pprogbtn"); if(pb) pb.onclick=function(){ pClear(true); pPanelProg(); };
   var cb=document.getElementById("pcalbtn"); if(cb) cb.onclick=function(){ pClear(true); pPanelCal(); };
@@ -771,6 +774,63 @@ function pAlerts(){
     u.oa.forEach(function(n){ pSelGet(n).forEach(function(l){ have[l]=1; }); });
     g.querySelectorAll('.pbox-oah[data-u="'+u.n+'"] .pit').forEach(function(x){ x.classList.toggle("pmiss",!have[x.dataset.l]); });
   });
+}
+
+function pDocLevel(lv){
+  var sv=D, svl=P_LV; D=PD[lv]; P_LV=lv;
+  var o=[], f=function(x){ o.push(x); };
+  f("## "+D.lbl+" — Ciencias Naturales"); f("");
+  var tot=0; D.units.forEach(function(u){ tot+=D.CAL.units[u.n].c; });
+  f("Total de clases planificadas en 2027: "+tot+" (cada clase = 2 horas pedagógicas)."); f("");
+  D.units.forEach(function(u){
+    var cu=D.CAL.units[u.n], have={};
+    f("### Unidad "+u.n+(u.nom?": "+u.nom:"")); 
+    f("- Horas pedagógicas del programa: "+u.h+" · Clases asignadas: "+cu.c+" ("+cu.m+")"+(u.pag?" · Resumen de la unidad, p. "+u.pag+" del programa":"")); f("");
+    u.oa.forEach(function(n){
+      var oa=D.OA[n], cl=D.CAL.oa[n], sel=pSelGet(n); sel.forEach(function(l){ have[l]=1; });
+      f("#### OA "+n+" — "+cl.c+(cl.c===1?" clase":" clases")+" ("+cl.m+")"); f("");
+      f("**Objetivo de Aprendizaje:** "+oa.t);
+      if(oa.b&&oa.b.length) oa.b.forEach(function(b){ f("  - "+b); });
+      f("");
+      f("**Indicadores de evaluación sugeridos:**");
+      D.IND[n].forEach(function(x,i){ var nu=D.NUC&&D.NUC[n]&&D.NUC[n].i.indexOf(i)>=0; f("- "+(nu?"[NUCLEAR] ":"")+x[0]+(x[1].length?" (Act. "+x[1].join(", ")+")":"")); });
+      f("");
+      f("**OAH que el docente decidió trabajar en este OA (respetar el grado de autonomía):**");
+      if(sel.length){ sel.forEach(function(l){ var g=pG(l,u.n); f("- OAH "+l+" · Grado "+g+" ("+AUT[g]+"): "+D.OAH[l].t+(D.OAH[l].g?" ["+D.OAH[l].g+"]":"")); }); }
+      else f("- (Aún sin OAH asignadas)");
+      f("");
+      var ac=(D.ACT&&D.ACT[n])||[];
+      if(ac.length){ f("**Actividades sugeridas por el programa:**"); ac.forEach(function(a){ f("- Actividad "+a.k+(a.t?": "+a.t:"")+(a.h&&a.h.length?" (OAH del programa: "+a.h.join(", ")+")":"")); }); f(""); }
+    });
+    var miss=Object.keys(D.OAH).filter(function(l){ return !have[l]; });
+    f("**OAH de la unidad "+u.n+" sin asignar a ningún OA:** "+(miss.length?miss.join(", "):"ninguna (todas cubiertas)")); f("");
+    f("**Actitudes (OAA) de la unidad "+u.n+":**");
+    String(u.oaa).split("").forEach(function(l){ if(D.OAA[l]) f("- "+l+": "+D.OAA[l]); }); f("");
+  });
+  f("### Glosario de OAH — "+D.lbl); f("");
+  Object.keys(D.OAH).forEach(function(l){ f("- **"+l+"**"+(D.OAH[l].g?" ("+D.OAH[l].g+")":"")+": "+D.OAH[l].t); }); f("");
+  D=sv; P_LV=svl; return o.join("\n");
+}
+function pDocBuild(lvs){
+  var h=["# Organización curricular 2027 — Ciencias Naturales","",
+  "Documento generado por AppDocente. Súbelo a un chat de Claude y pídele que planifique clases usando EXACTAMENTE esta organización.","",
+  "## Instrucciones para Claude","",
+  "1. Planifica cada clase para uno de los OA listados, respetando el número de clases y los meses asignados a ese OA. Cada clase dura 2 horas pedagógicas.",
+  "2. En cada clase trabaja SOLO las OAH que el docente asignó a ese OA, y respeta su grado de autonomía (1 Guiado, 2 Semiguiado, 3 Con apoyo puntual, 4 Autónomo). No agregues otras OAH ni cambies el grado.",
+  "3. En el objetivo de la clase usa únicamente el OA correspondiente. Las actitudes (OAA) deben ser solo las de la unidad que se relacionen con la clase; si ninguna calza, déjalas vacías.",
+  "4. Basa las actividades y la evaluación en los indicadores del OA. Los marcados [NUCLEAR] son lo mínimo que el estudiante debe demostrar para avanzar (exigencia del 60% = nota 4,0).",
+  "5. Si un OA no tiene OAH asignadas, pregunta al docente antes de planificar.",
+  "6. Escribe en español, con formato de planificación MINEDUC, y entrega la clase de forma ordenada (inicio, desarrollo, cierre).","",
+  "### Grados de autonomía"," "];
+  for(var g=1;g<=4;g++) h.push("- Grado "+g+" · "+AUT[g]+": "+AUTD[g]);
+  h.push("");
+  lvs.forEach(function(lv){ h.push(pDocLevel(lv)); h.push(""); });
+  return h.join("\n");
+}
+function pDownload(lvs,name){
+  var txt=pDocBuild(lvs), b=new Blob([txt],{type:"text/markdown;charset=utf-8"}), a=document.createElement("a");
+  a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
 }
 function pPanelProg(){
   var h='<div class="dh"><h2>Progresión de autonomía · '+D.lbl+'</h2><button class="btn" id="dx">Cerrar</button></div>';
